@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Er. Saiful Huda | MEP Design Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Enables manual toggling
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        'cad-blue': '#00f2ff',
+                        'cad-dark': '#0B1120',
+                        'cad-paper': '#151e32',
+                        // Light mode specific colors
+                        'paper-light': '#f8fafc',
+                        'ink-dark': '#0f172a',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles transition for smooth theme switching */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Mode Grid (Default) */
+        .dark .grid-bg {
+            background-color: #0B1120;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Light Mode Grid (Engineering Paper Look) */
+        .grid-bg {
+            background-color: #f8fafc; /* Soft white/gray */
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+            color: #0f172a;
+        }
+
+        /* Card Styles */
+        .blueprint-card {
+            transition: all 0.3s ease;
+            /* Light mode border */
+            border: 1px solid rgba(148, 163, 184, 0.2); 
+        }
+        .dark .blueprint-card {
+            border: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .blueprint-card:hover {
+            border-color: #00f2ff;
+            transform: translateY(-5px);
+        }
+        .dark .blueprint-card:hover {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+        .blueprint-card:hover {
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.15); /* Slightly stronger shadow in light mode for contrast */
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f2ff;
+        }
+
+        /* --- NEON ANIMATIONS --- */
+        
+        /* Nav Links */
+        .nav-link-neon {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link-neon:hover {
+            color: #00f2ff;
+        }
+        /* Glow only in dark mode to avoid hurting eyes in light mode */
+        .dark .nav-link-neon:hover {
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
+        }
+
+        .nav-link-neon::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #00f2ff;
+            transition: width 0.3s ease;
+        }
+        .dark .nav-link-neon::after {
+            box-shadow: 0 0 10px #00f2ff;
+        }
+        .nav-link-neon:hover::after {
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn-neon {
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        .btn-neon:hover {
+            transform: translateY(-2px) scale(1.02);
+            border-color: #00f2ff;
+        }
+        .dark .btn-neon:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.5), inset 0 0 10px rgba(0, 242, 255, 0.2);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+        /* Softer shadow in light mode */
+        .btn-neon:hover {
+             box-shadow: 0 4px 15px rgba(0, 242, 255, 0.25);
+        }
+
+        .btn-neon:hover::before {
+            left: 100%;
+        }
+        .btn-neon:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="grid-bg font-sans antialiased selection:bg-cad-blue selection:text-black">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 left-0 border-b border-slate-200 dark:border-white/10 bg-white/90 dark:bg-cad-dark/90 backdrop-blur-md transition-all duration-300 shadow-sm dark:shadow-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <span class="font-mono text-2xl font-bold text-slate-800 dark:text-white tracking-tighter cursor-pointer hover:text-cad-blue transition-colors">
+                        <span class="text-cad-blue">&lt;</span>SH<span class="text-cad-blue">/&gt;</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center ml-10 space-x-8">
+                    <a href="#home" class="nav-link-neon px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-gray-300">Home</a>
+                    <a href="#about" class="nav-link-neon px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-gray-300">About</a>
+                    <a href="#projects" class="nav-link-neon px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-gray-300">Projects</a>
+                    <a href="#skills" class="nav-link-neon px-3 py-2 rounded-md text-sm font-medium text-slate-600 dark:text-gray-300">Technical Skills</a>
+                    
+                    <!-- Theme Toggle Button -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-full text-slate-600 dark:text-yellow-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus:outline-none" title="Toggle Theme">
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                        <i class="fas fa-moon inline dark:hidden text-slate-600"></i>
+                    </button>
+
+                    <a href="#contact" class="btn-neon px-5 py-2 rounded-sm bg-cad-blue text-black font-bold hover:bg-white text-sm border border-cad-blue">Get in Touch</a>
+                </div>
+                
+                <!-- Mobile controls -->
+                <div class="flex md:hidden items-center gap-4">
+                     <!-- Mobile Theme Toggle -->
+                    <button onclick="toggleTheme()" class="p-2 text-slate-600 dark:text-yellow-400 focus:outline-none">
+                        <i class="fas fa-sun hidden dark:inline"></i>
+                        <i class="fas fa-moon inline dark:hidden"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-slate-800 dark:text-gray-300 hover:text-cad-blue p-2 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-cad-dark/95 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 absolute w-full left-0 top-20 shadow-2xl">
+            <div class="px-4 pt-4 pb-6 space-y-3">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent hover:border-cad-blue transition-all">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent hover:border-cad-blue transition-all">About</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent hover:border-cad-blue transition-all">Projects</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent hover:border-cad-blue transition-all">Technical Skills</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-3 mt-4 text-center rounded-sm bg-cad-blue text-black font-bold font-mono">
+                    GET IN TOUCH <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-16 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:w-2/3">
+                <div class="inline-flex items-center px-3 py-1 rounded-full border border-cad-blue/30 bg-cad-blue/10 text-cad-blue text-xs font-mono mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cad-blue mr-2 animate-pulse"></span>
+                    Available for Freelance & Consultation
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-6">
+                    Designing the <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cad-blue to-blue-600">Invisible Systems</span>
+                    <br> of Modern Architecture.
+                </h1>
+                <p class="mt-4 text-lg md:text-xl text-slate-600 dark:text-gray-400 max-w-2xl font-light leading-relaxed">
+                    Hi, I'm <strong class="text-slate-900 dark:text-white">Er. Saiful Huda</strong>. I specialize in precision MEP design, HVAC load calculations, and drafting efficient, sustainable systems for complex infrastructure.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a href="#projects" class="btn-neon inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-medium rounded-sm text-black bg-cad-blue hover:bg-white shadow-lg dark:shadow-[0_0_20px_rgba(0,242,255,0.3)]">
+                        View Blueprints
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="btn-neon inline-flex justify-center items-center px-8 py-4 border border-slate-300 dark:border-white/20 text-base font-medium rounded-sm text-slate-700 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 font-mono">
+                        Download Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative blueprint elements -->
+        <div class="absolute top-1/2 right-0 -translate-y-1/2 w-1/3 h-full opacity-10 pointer-events-none hidden lg:block">
+            <svg class="w-full h-full text-cad-blue" fill="none" stroke="currentColor" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path vector-effect="non-scaling-stroke" stroke-width="0.5" d="M0 0 L100 100 M100 0 L0 100 M50 0 L50 100 M0 50 L100 50" />
+                <circle cx="50" cy="50" r="30" vector-effect="non-scaling-stroke" stroke-width="0.5" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats / Intro -->
+    <section id="about" class="border-y border-slate-200 dark:border-white/10 bg-white/50 dark:bg-cad-paper/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-mono font-bold text-slate-900 dark:text-white">50+</div>
+                    <div class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1 uppercase tracking-wider">Projects Completed</div>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-mono font-bold text-slate-900 dark:text-white">HVAC</div>
+                    <div class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1 uppercase tracking-wider">Specialization</div>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-mono font-bold text-slate-900 dark:text-white">Revit</div>
+                    <div class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1 uppercase tracking-wider">BIM Expert</div>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-mono font-bold text-slate-900 dark:text-white">UP</div>
+                    <div class="text-xs sm:text-sm text-slate-500 dark:text-gray-400 mt-1 uppercase tracking-wider">Based in Gorakhpur</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 md:py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-base text-cad-blue font-mono tracking-wide uppercase">Portfolio</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+                    Recent Drawings & Executions
+                </p>
+                <p class="mt-4 max-w-2xl text-lg md:text-xl text-slate-600 dark:text-gray-400 mx-auto">
+                    A selection of HVAC, Electrical, and Plumbing layouts designed for residential and commercial clients.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Card 1 -->
+                <div class="blueprint-card bg-white dark:bg-cad-paper p-6 rounded-sm relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-drafting-compass text-4xl text-cad-blue"></i>
+                    </div>
+                    <div class="h-48 bg-slate-100 dark:bg-gray-800/50 mb-6 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden relative">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
+                        <div class="text-center z-10">
+                            <i class="fas fa-file-pdf text-4xl text-gray-500 mb-2"></i>
+                            <p class="text-xs text-cad-blue font-mono">SHEET: RJ-HVAC-SF-03</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cad-blue transition-colors">Hotel Rajdeep Ji</h3>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 font-mono mt-1">Gorakhpur, U.P. | Consultant: Matrix MEP</p>
+                    <p class="mt-4 text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Complete HVAC design for 3rd Floor Twin Rooms. Included ductable units, VRV system planning (8HP-12HP circuits), and Y-joint schematic layout.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono border border-blue-500/20">AutoCAD</span>
+                        <span class="px-2 py-1 bg-green-500/10 text-green-600 dark:text-green-400 text-xs font-mono border border-green-500/20">VRV System</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="blueprint-card bg-white dark:bg-cad-paper p-6 rounded-sm relative group">
+                    <div class="h-48 bg-slate-100 dark:bg-gray-800/50 mb-6 border border-slate-200 dark:border-white/10 flex items-center justify-center">
+                        <i class="fas fa-bolt text-4xl text-gray-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cad-blue transition-colors">Commercial Complex Electrical</h3>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 font-mono mt-1">Lucknow, U.P.</p>
+                    <p class="mt-4 text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Electrical load calculation and SLD (Single Line Diagram) for a 4-story shopping complex. Lighting layout and DB scheduling.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono border border-blue-500/20">Revit MEP</span>
+                        <span class="px-2 py-1 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 text-xs font-mono border border-yellow-500/20">Electrical</span>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="blueprint-card bg-white dark:bg-cad-paper p-6 rounded-sm relative group">
+                    <div class="h-48 bg-slate-100 dark:bg-gray-800/50 mb-6 border border-slate-200 dark:border-white/10 flex items-center justify-center">
+                         <i class="fas fa-faucet text-4xl text-gray-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cad-blue transition-colors">Residential Plumbing</h3>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 font-mono mt-1">Private Residence</p>
+                    <p class="mt-4 text-slate-600 dark:text-gray-400 text-sm leading-relaxed">
+                        Water supply and drainage layout. Included solar water heater integration and rainwater harvesting tank design.
+                    </p>
+                    <div class="mt-6 flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono border border-blue-500/20">AutoCAD</span>
+                        <span class="px-2 py-1 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono border border-cyan-500/20">Plumbing</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 md:py-24 bg-slate-100 dark:bg-cad-dark border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-6">Technical Proficiency</h2>
+                    <p class="text-slate-600 dark:text-gray-400 mb-8">
+                        My workflow integrates industry-standard software to ensure zero-clash designs and accurate BOQs.
+                    </p>
+                    
+                    <!-- Skill Bar 1 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-mono text-slate-700 dark:text-white">AutoCAD 2D/3D</span>
+                            <span class="text-sm font-mono text-cad-blue">95%</span>
+                        </div>
+                        <div class="h-2 bg-slate-300 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-cad-blue w-[95%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Bar 2 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-mono text-slate-700 dark:text-white">Revit MEP (BIM)</span>
+                            <span class="text-sm font-mono text-cad-blue">85%</span>
+                        </div>
+                        <div class="h-2 bg-slate-300 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-cad-blue w-[85%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Bar 3 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-mono text-slate-700 dark:text-white">HVAC Load Calculation (HAP)</span>
+                            <span class="text-sm font-mono text-cad-blue">90%</span>
+                        </div>
+                        <div class="h-2 bg-slate-300 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="h-full bg-cad-blue w-[90%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white dark:bg-cad-paper p-6 border border-slate-200 dark:border-white/5 hover:border-cad-blue/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-fan text-3xl text-cad-blue mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white">HVAC Design</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-500 mt-2">Duct sizing, VRV/VRF, Chiller plants.</p>
+                    </div>
+                    <div class="bg-white dark:bg-cad-paper p-6 border border-slate-200 dark:border-white/5 hover:border-cad-blue/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-bolt text-3xl text-yellow-500 dark:text-yellow-400 mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Electrical</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-500 mt-2">Power distribution, Lighting, SLDs.</p>
+                    </div>
+                    <div class="bg-white dark:bg-cad-paper p-6 border border-slate-200 dark:border-white/5 hover:border-cad-blue/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-fire-extinguisher text-3xl text-red-500 mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Fire Fighting</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-500 mt-2">Sprinkler layouts, Hydraulic calculations.</p>
+                    </div>
+                    <div class="bg-white dark:bg-cad-paper p-6 border border-slate-200 dark:border-white/5 hover:border-cad-blue/50 transition-colors shadow-sm dark:shadow-none">
+                        <i class="fas fa-tint text-3xl text-blue-500 dark:text-blue-400 mb-4"></i>
+                        <h4 class="font-bold text-slate-900 dark:text-white">Plumbing</h4>
+                        <p class="text-xs text-slate-500 dark:text-gray-500 mt-2">Water supply, Drainage, ISO metrics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-cad-blue/5"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-8">Ready to Start a Project?</h2>
+            
+            <div class="bg-white dark:bg-cad-dark border border-slate-200 dark:border-white/10 p-6 md:p-8 rounded-lg shadow-xl dark:shadow-2xl relative">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Name" class="w-full bg-slate-50 dark:bg-cad-paper border border-slate-300 dark:border-white/10 rounded px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-cad-blue focus:ring-1 focus:ring-cad-blue transition-colors placeholder-slate-400 dark:placeholder-gray-500">
+                        <input type="email" placeholder="Email" class="w-full bg-slate-50 dark:bg-cad-paper border border-slate-300 dark:border-white/10 rounded px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-cad-blue focus:ring-1 focus:ring-cad-blue transition-colors placeholder-slate-400 dark:placeholder-gray-500">
+                    </div>
+                    <div class="relative">
+                        <textarea id="projectDetails" rows="4" placeholder="Project Details..." class="w-full bg-slate-50 dark:bg-cad-paper border border-slate-300 dark:border-white/10 rounded px-4 py-3 text-slate-900 dark:text-white focus:outline-none focus:border-cad-blue focus:ring-1 focus:ring-cad-blue transition-colors placeholder-slate-400 dark:placeholder-gray-500"></textarea>
+                    </div>
+                    <button type="submit" class="btn-neon w-full bg-cad-blue text-black font-bold py-4 rounded hover:bg-white transition-colors uppercase tracking-widest text-sm shadow-md">
+                        Send Inquiry
+                    </button>
+                </form>
+                
+                <!-- Contact Info Row -->
+                <div class="mt-8 pt-8 border-t border-slate-200 dark:border-white/10">
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-slate-600 dark:text-gray-400">
+                        <a href="mailto:saiful@example.com" class="hover:text-cad-blue dark:hover:text-white transition-colors flex items-center group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center mr-3 group-hover:bg-cad-blue group-hover:text-black transition-all">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <span>saiful@example.com</span>
+                        </a>
+                        <a href="tel:+919696809460" class="hover:text-cad-blue dark:hover:text-white transition-colors flex items-center group">
+                            <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center mr-3 group-hover:bg-cad-blue group-hover:text-black transition-all">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <span>+91 96968 09460</span>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Row -->
+                    <div class="mt-8 flex justify-center gap-6">
+                        <a href="#" class="px-6 py-2 rounded border border-slate-300 dark:border-white/10 hover:border-cad-blue hover:text-cad-blue text-slate-600 dark:text-gray-400 transition-all flex items-center gap-2 bg-slate-50 dark:bg-black/20">
+                            <i class="fab fa-linkedin text-xl"></i> 
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://www.instagram.com/iamsaifulhuda?igsh=MWV0cnYybWJ1ZGV6aw==" target="_blank" class="px-6 py-2 rounded border border-slate-300 dark:border-white/10 hover:border-pink-500 hover:text-pink-500 text-slate-600 dark:text-gray-400 transition-all flex items-center gap-2 bg-slate-50 dark:bg-black/20">
+                            <i class="fab fa-instagram text-xl"></i> 
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-black py-8 border-t border-slate-200 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="text-slate-500 dark:text-gray-500 text-sm font-mono">
+                &copy; 2025 Er. Saiful Huda. All rights reserved.
+            </div>
+            <div class="text-slate-500 dark:text-gray-600 text-xs font-mono mt-2">
+                Developed by <a href="https://ravencorp-tech.github.io/Adil-Portfolio/" target="_blank" class="text-blue-600 dark:text-cad-blue/60 hover:text-cad-blue transition-colors">Raven Corp.Tech</a>
+                <span class="mx-1 text-slate-300 dark:text-gray-700">|</span>
+                <a href="mailto:ravencorp.tech@gmail.com" class="hover:text-slate-800 dark:hover:text-gray-400 transition-colors">ravencorp.tech@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        // Toggle Theme
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Check Saved Theme on Load
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            // Default to dark if no preference or explicitly dark
+            document.documentElement.classList.add('dark');
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.querySelector('#mobile-menu-btn i');
+            
+            menu.classList.toggle('hidden');
+            
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        }
+    </script>
+</body>
+</html>
